@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheel Spinner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 flex flex-col items-center justify-center p-8">
+    <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">Wheel Spinner</h1>
+
+    <div class="bg-white rounded-lg shadow-lg p-8 flex flex-col items-center">
+        <div class="relative mb-6">
+            <!-- Pointer on the right (3 o'clock) -->
+            <div class="absolute top-1/2 right-0 translate-x-6 -translate-y-1/2 z-10">
+                <div class="w-0 h-0 border-t-[25px] border-t-transparent border-b-[25px] border-b-transparent border-r-[50px] border-r-red-500"></div>
+            </div>
+
+            <div class="relative" style="width: 600px; height: 600px;">
+                <svg id="wheel" viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="98" fill="white" stroke="#333" stroke-width="2"/>
+                    <g id="segments"></g>
+                    <circle cx="100" cy="100" r="15" fill="#333"/>
+                </svg>
+            </div>
+        </div>
+
+        <button id="spinBtn" class="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-8 py-4 rounded-full font-bold text-xl hover:from-purple-600 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105">
+            🎮 Spin the Wheel!
+        </button>
+
+        <div id="winnerBox" class="mt-6 p-6 bg-yellow-100 border-2 border-yellow-400 rounded-lg hidden">
+            <p class="text-2xl font-bold text-center text-gray-800">
+                Selected: <span id="winnerName" class="text-yellow-600"></span>
+            </p>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
